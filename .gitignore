@@ -1,0 +1,44 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+build/
+.vite/
+.DS_Store
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+
+# Uploaded files and local data
+backend/uploads/
+uploads/
+backend/data/properties.json
+
+# Credentials and private keys
+*.pem
+*.key
+secrets/
+credentials/
