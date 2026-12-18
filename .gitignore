@@ -42,3 +42,4 @@ backend/data/properties.json
 *.key
 secrets/
 credentials/
+backend/.env.example
