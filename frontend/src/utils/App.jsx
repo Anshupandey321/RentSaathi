@@ -1,3 +1,5 @@
+import LandlordReviews from "../pages/LandlordReviews";
+import HomePageNew from "../pages/Home";
 import React, { useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -641,15 +643,16 @@ function App() {
 
       <Routes>
 
-        <Route
-          path="/"
-          element={<HomePage />}
-        />
+            <Route path="/" element={<HomePageNew />} />
 
         <Route
           path="/landlord"
           element={<LandlordDashboard />}
         />
+        <Route
+  path="/landlord/reviews"
+  element={<LandlordReviews />}
+/>
 
         <Route
           path="/tenant"

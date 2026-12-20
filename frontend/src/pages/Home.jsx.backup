@@ -1,0 +1,375 @@
+
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  Search,
+  MapPin,
+  Home as HomeIcon,
+  ShieldCheck,
+  Wallet,
+  PlusCircle,
+  ArrowRight,
+  BedDouble,
+  SlidersHorizontal,
+} from "lucide-react";
+
+const API_URL = "http://127.0.0.1:8000";
+
+const ROOM_TYPES = ["Single", "Double", "Shared", "Studio"];
+
+const AMENITIES = [
+  "WiFi",
+  "Attached Bathroom",
+  "Bed",
+  "Study Table",
+  "Kitchen",
+  "Parking",
+  "AC",
+  "Furnished",
+];
+
+function Home() {
+  const navigate = useNavigate();
+
+  const [properties, setProperties] = useState([]);
+  const [search, setSearch] = useState("");
+  const [maxRent, setMaxRent] = useState("");
+  const [selectedAmenities, setSelectedAmenities] = useState([]);
+  const [selectedRoomType, setSelectedRoomType] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const response = await fetch(`${API_URL}/properties/`);
+
+        if (!response.ok) {
+          throw new Error("Unable to fetch properties");
+        }
+
+        const data = await response.json();
+        setProperties(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Property fetching error:", error);
+        setProperties([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
+
+  const availableAmenities = useMemo(
+    () =>
+      [...new Set(
+        properties.flatMap((room) => room.amenities || [])
+      )].sort(),
+    [properties]
+  );
+
+  const filteredProperties = useMemo(() => {
+    return properties.filter((room) => {
+      const matchesLocation =
+        !search ||
+        (room.location || "")
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
+      const matchesRent =
+        !maxRent || Number(room.rent) <= Number(maxRent);
+
+      const matchesAmenities = selectedAmenities.every(
+        (amenity) => (room.amenities || []).includes(amenity)
+      );
+
+      const matchesRoomType =
+        !selectedRoomType ||
+        (room.room_type || "").toLowerCase() ===
+          selectedRoomType.toLowerCase();
+
+      return (
+        matchesLocation &&
+        matchesRent &&
+        matchesAmenities &&
+        matchesRoomType
+      );
+    });
+  }, [properties, search, maxRent, selectedAmenities, selectedRoomType]);
+
+  const toggleAmenity = (amenity) => {
+    setSelectedAmenities((previous) =>
+      previous.includes(amenity)
+        ? previous.filter((item) => item !== amenity)
+        : [...previous, amenity]
+    );
+  };
+
+  const clearAllFilters = () => {
+    setSearch("");
+    setMaxRent("");
+    setSelectedAmenities([]);
+    setSelectedRoomType("");
+  };
+
+  const hasActiveFilters =
+    search ||
+    maxRent ||
+    selectedAmenities.length > 0 ||
+    selectedRoomType;
+
+  return (
+    <main className="home-page">
+      <section className="hero">
+        <div className="hero-content">
+          <span className="hero-badge">
+            <ShieldCheck size={16} />
+            Your trusted room rental partner
+          </span>
+
+          <h1>
+            Find Your Perfect
+            <span> Space to Call Home.</span>
+          </h1>
+
+          <p>
+            Discover affordable, comfortable and convenient rooms
+            near your college or workplace.
+          </p>
+
+          <div className="search-panel">
+            <div className="search-field">
+              <MapPin size={20} />
+              <div>
+                <label>Location</label>
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Enter location"
+                />
+              </div>
+            </div>
+
+            <div className="search-field">
+              <Wallet size={20} />
+              <div>
+                <label>Maximum Budget</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={maxRent}
+                  onChange={(e) => setMaxRent(e.target.value)}
+                  placeholder="Monthly rent"
+                />
+              </div>
+            </div>
+
+            <button
+              className="search-btn"
+              onClick={() =>
+                document.getElementById("rooms")?.scrollIntoView({
+                  behavior: "smooth",
+                })
+              }
+            >
+              <Search size={18} />
+              Search
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="features-section" id="how-it-works">
+        <div className="section-heading">
+          <span>WHY RENTSAATHI?</span>
+          <h2>Room hunting made simple</h2>
+          <p>Everything you need for a better rental experience.</p>
+        </div>
+
+        <div className="features-grid">
+          <div className="feature-card">
+            <Search size={25} />
+            <h3>Easy Discovery</h3>
+            <p>Find rooms matching your location and budget.</p>
+          </div>
+
+          <div className="feature-card">
+            <ShieldCheck size={25} />
+            <h3>Safer Decisions</h3>
+            <p>Explore property details before making a decision.</p>
+          </div>
+
+          <div className="feature-card">
+            <Wallet size={25} />
+            <h3>Budget Friendly</h3>
+            <p>Compare rental costs and amenities.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="rooms-section" id="rooms">
+        <div className="section-heading">
+          <span>EXPLORE PROPERTIES</span>
+          <h2>Find a room that feels like home</h2>
+          <p>Choose a space that fits your lifestyle and budget.</p>
+        </div>
+
+        <div className="filter-container">
+          <div className="filter-heading">
+            <BedDouble size={18} />
+            <h3>Room Type</h3>
+          </div>
+
+          <div className="filter-options">
+            {ROOM_TYPES.map((type) => (
+              <button
+                key={type}
+                className={`room-type-chip ${
+                  selectedRoomType === type ? "active" : ""
+                }`}
+                onClick={() =>
+                  setSelectedRoomType(
+                    selectedRoomType === type ? "" : type
+                  )
+                }
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="amenity-filter">
+          <div className="amenity-filter-title">
+            <SlidersHorizontal size={18} />
+            <span>Filter by Amenities</span>
+          </div>
+
+          <div className="amenity-options">
+            {(availableAmenities.length ? availableAmenities : AMENITIES)
+              .map((amenity) => (
+                <label className="amenity-option" key={amenity}>
+                  <input
+                    type="checkbox"
+                    checked={selectedAmenities.includes(amenity)}
+                    onChange={() => toggleAmenity(amenity)}
+                  />
+                  <span>{amenity}</span>
+                </label>
+              ))}
+          </div>
+        </div>
+
+        <div className="rooms-result-heading">
+          <h3>Available Rooms</h3>
+          <span>{filteredProperties.length} rooms found</span>
+        </div>
+
+        {hasActiveFilters && (
+          <button className="clear-filters" onClick={clearAllFilters}>
+            Clear All Filters
+          </button>
+        )}
+
+        {loading ? (
+          <div className="empty-state">Loading available rooms...</div>
+        ) : filteredProperties.length === 0 ? (
+          <div className="empty-state">
+            <HomeIcon size={38} />
+            <h3>No rooms found</h3>
+            <p>Try changing your filters.</p>
+            <button onClick={clearAllFilters}>Clear Filters</button>
+          </div>
+        ) : (
+          <div className="rooms-grid">
+            {filteredProperties.map((room) => (
+              <article
+                className="room-card"
+                key={room.property_id}
+                onClick={() =>
+                  navigate(`/property/${room.property_id}`)
+                }
+              >
+                <div className="room-image-wrapper">
+                  {room.image_url ? (
+                    <img
+                      src={
+                        room.image_url.startsWith("http")
+                          ? room.image_url
+                          : `${API_URL}${room.image_url}`
+                      }
+                      alt={room.title || "Rental room"}
+                      className="room-image"
+                    />
+                  ) : (
+                    <div className="room-image-placeholder">
+                      <HomeIcon size={40} />
+                    </div>
+                  )}
+
+                  <span className="room-type-badge">
+                    {room.room_type || "Room"}
+                  </span>
+                </div>
+
+                <div className="room-card-content">
+                  <h3>{room.title}</h3>
+
+                  <p className="room-location">
+                    <MapPin size={15} />
+                    {room.location}
+                  </p>
+
+                  <div className="room-price">
+                    ₹{Number(room.rent || 0).toLocaleString("en-IN")}
+                    <span>/ month</span>
+                  </div>
+
+                  <div className="room-cost-details">
+                    <span>Electricity: ₹{room.electricity || 0}</span>
+                    <span>Water: ₹{room.water || 0}</span>
+                    <span>Maintenance: ₹{room.maintenance || 0}</span>
+                  </div>
+
+                  <div className="room-amenities">
+                    {(room.amenities || []).slice(0, 4).map((item) => (
+                      <span key={item}>{item}</span>
+                    ))}
+                  </div>
+
+                  <button
+                    className="view-room-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/property/${room.property_id}`);
+                    }}
+                  >
+                    View Details <ArrowRight size={16} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="landlord-cta">
+        <div>
+          <span>FOR PROPERTY OWNERS</span>
+          <h2>Have a room to rent?</h2>
+          <p>
+            Connect with students and young professionals looking
+            for their next home.
+          </p>
+        </div>
+
+        <button onClick={() => navigate("/landlord")}>
+          <PlusCircle size={18} />
+          List Your Property
+        </button>
+      </section>
+    </main>
+  );
+}
+
+export default Home;

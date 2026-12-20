@@ -1,0 +1,1302 @@
+/* =========================================
+   RENTSAATHI - HOMEPAGE DESIGN
+   PART 1: HERO, NAVBAR, SEARCH & TRUST
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+.rs-home,
+.rs-home * {
+  box-sizing: border-box;
+}
+
+.rs-home {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f6f8f3;
+  color: #193b2b;
+  font-family: "DM Sans", sans-serif;
+
+  --rs-primary: #244b35;
+  --rs-primary-dark: #173525;
+  --rs-accent: #d7e5bd;
+  --rs-sage: #e9efe4;
+  --rs-cream: #f6f8f3;
+}
+
+/* HERO BACKGROUND */
+
+.rs-hero {
+  position: relative;
+  min-height: 740px;
+  padding: 26px 6%;
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 31, 21, 0.72),
+      rgba(10, 31, 21, 0.20)
+    ),
+    url("/forest-house.png") center 52% / cover no-repeat;
+}
+
+.rs-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 27, 18, 0.12),
+    transparent 55%,
+    rgba(9, 27, 18, 0.35)
+  );
+  pointer-events: none;
+}
+
+
+/* NAVBAR */
+
+.rs-navbar {
+  position: relative;
+  z-index: 5;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 76px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.rs-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rs-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #c9f36b;
+  color: #173b26;
+}
+
+.rs-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.rs-nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.rs-nav-links a:hover {
+  color: #c9f36b;
+}
+
+.rs-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rs-login-btn,
+.rs-start-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.rs-login-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.rs-login-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.rs-start-btn {
+  background: #c9f36b;
+  color: #173b26;
+}
+
+.rs-start-btn:hover {
+  background: #dcff91;
+  transform: translateY(-2px);
+}
+
+.rs-mobile-login {
+  display: none;
+}
+
+.rs-menu-toggle {
+  display: none;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* HERO CONTENT */
+
+.rs-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: 125px auto 0;
+  text-align: center;
+}
+
+.rs-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  color: #e5ffc1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.rs-hero-content h1 {
+  max-width: 850px;
+  margin: 0 auto 22px;
+  color: #ffffff;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  font-weight: 800;
+}
+
+.rs-hero-content p {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* SEARCH PANEL */
+
+.rs-search-box {
+  max-width: 900px;
+  min-height: 90px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.rs-search-field {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  color: #23392c;
+}
+
+.rs-search-field label {
+  color: #657568;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.rs-search-field input,
+.rs-search-field select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1d3024;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rs-search-field input::placeholder {
+  color: #9aa69d;
+}
+
+.rs-search-divider {
+  width: 1px;
+  height: 43px;
+  background: #e6ebe6;
+}
+
+.rs-search-button {
+  min-height: 58px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 12px;
+  background: #c9f36b;
+  color: #173b26;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.rs-search-button:hover {
+  background: #b8e653;
+  transform: translateY(-2px);
+}
+
+/* HERO TRUST TEXT */
+
+.rs-hero-trust {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rs-hero-trust span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rs-hero-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+}
+
+.rs-scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* TRUST STRIP */
+
+.rs-trust-strip {
+  max-width: 1250px;
+  margin: -1px auto 0;
+  padding: 35px 25px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  background: #ffffff;
+}
+
+.rs-trust-strip > div {
+  padding: 15px;
+  text-align: center;
+}
+
+.rs-trust-strip strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #23432d;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.rs-trust-strip span {
+  color: #78847b;
+  font-size: 13px;
+}
+
+/* =========================================
+   PART 2: PROPERTY EXPLORER, FILTERS,
+   ROOM CARDS, LANDLORD CTA & FOOTER
+========================================= */
+
+/* PROPERTY EXPLORER */
+
+.rs-explorer {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 85px 6%;
+}
+
+.rs-section-heading {
+  margin-bottom: 38px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.rs-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #6b963e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.rs-section-heading h2 {
+  margin: 0;
+  color: #1c3525;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.rs-list-count {
+  color: #77847a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* MARKETPLACE LAYOUT */
+
+.rs-market-layout {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+/* FILTER PANEL */
+
+.rs-filter-panel {
+  position: sticky;
+  top: 20px;
+  padding: 25px;
+  border: 1px solid #e8eee7;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(26, 57, 34, 0.05);
+}
+
+.rs-filter-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.rs-filter-title h3 {
+  margin: 0;
+  color: #203c29;
+  font-size: 18px;
+}
+
+.rs-filter-group {
+  padding: 20px 0;
+  border-top: 1px solid #edf0eb;
+}
+
+.rs-filter-group h4 {
+  margin: 0 0 15px;
+  color: #304c38;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rs-type-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.rs-type-list button {
+  padding: 9px 13px;
+  border: 1px solid #e4eae2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #66746a;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rs-type-list button:hover,
+.rs-type-list button.selected {
+  border-color: #477d43;
+  background: #edf6e8;
+  color: #315f35;
+}
+
+.rs-budget-input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #e0e8df;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #263d2d;
+  font-size: 14px;
+}
+
+.rs-budget-input:focus {
+  border-color: #6b963e;
+  box-shadow: 0 0 0 3px rgba(107, 150, 62, 0.1);
+}
+
+.rs-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.rs-check-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #657269;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rs-check-list input {
+  width: 16px;
+  height: 16px;
+  accent-color: #477d43;
+  cursor: pointer;
+}
+
+.rs-clear-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px;
+  border: 1px solid #dce8d9;
+  border-radius: 9px;
+  background: #f4f8f1;
+  color: #477d43;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rs-clear-button:hover {
+  background: #e8f2e3;
+}
+
+/* RESULTS AREA */
+
+.rs-results {
+  min-width: 0;
+}
+
+.rs-results-heading {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.rs-results-heading h3 {
+  margin: 0;
+  color: #203c29;
+  font-size: 19px;
+}
+
+.rs-results-heading p {
+  margin: 5px 0 0;
+  color: #879187;
+  font-size: 13px;
+}
+
+/* ROOM GRID */
+
+.rs-room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.rs-room-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e9eee8;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(30, 60, 38, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rs-room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(30, 60, 38, 0.12);
+}
+
+.rs-room-photo {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #e9eee6;
+}
+
+.rs-room-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.rs-room-card:hover .rs-room-photo img {
+  transform: scale(1.05);
+}
+
+.rs-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e8f0e3, #cbdcc5);
+  color: #5c7959;
+}
+
+.rs-room-type {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #365a38;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.rs-available {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: #e7f8dc;
+  color: #37723a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ROOM INFORMATION */
+
+.rs-room-info {
+  padding: 20px;
+}
+
+.rs-room-info h3 {
+  margin: 0 0 9px;
+  color: #233d2a;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.rs-room-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 17px;
+  color: #879187;
+  font-size: 13px;
+}
+
+.rs-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf0eb;
+}
+
+.rs-price-row strong {
+  color: #315f35;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.rs-price-row span {
+  color: #89938a;
+  font-size: 12px;
+}
+
+.rs-extra-costs {
+  margin-top: 10px;
+  color: #77847a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.rs-room-amenities {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rs-room-amenities span {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: #f2f6ef;
+  color: #58715b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rs-view-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #234d30;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.rs-view-button:hover {
+  background: #376b42;
+}
+
+/* EMPTY STATE */
+
+.rs-empty-state {
+  padding: 55px 20px;
+  border: 1px dashed #d9e4d7;
+  border-radius: 16px;
+  background: #f8faf6;
+  text-align: center;
+  color: #77847a;
+}
+
+.rs-empty-state h3 {
+  margin: 12px 0 8px;
+  color: #294532;
+}
+
+.rs-empty-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* LANDLORD CTA */
+
+.rs-landlord {
+  position: relative;
+  margin: 20px 6% 85px;
+  padding: 55px 7%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #173e29, #315d38);
+  color: #ffffff;
+}
+
+.rs-landlord h2 {
+  max-width: 600px;
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.2;
+}
+
+.rs-landlord p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.rs-landlord-icon {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d4f58e;
+}
+
+/* FOOTER */
+
+.rs-footer {
+  padding: 55px 6% 25px;
+  background: #12281c;
+  color: #ffffff;
+}
+
+.rs-footer-brand {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.rs-footer-brand strong {
+  color: #d1f38a;
+  font-size: 24px;
+}
+
+.rs-footer-brand p {
+  max-width: 400px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.rs-footer-bottom {
+  max-width: 1400px;
+  margin: 30px auto 0;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .rs-nav-links {
+    gap: 17px;
+  }
+
+  .rs-market-layout {
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .rs-room-grid {
+    gap: 16px;
+  }
+
+  .rs-room-photo {
+    height: 195px;
+  }
+}
+
+@media (max-width: 700px) {
+  .rs-hero {
+    min-height: 760px;
+    padding: 15px 5%;
+  }
+
+  .rs-navbar {
+    min-height: 65px;
+    padding: 10px 14px;
+  }
+
+  .rs-brand {
+    font-size: 20px;
+  }
+
+  .rs-nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    background: #183b29;
+  }
+
+  .rs-nav-links.rs-nav-open {
+    display: flex;
+  }
+
+  .rs-nav-links a {
+    padding: 5px;
+  }
+
+  .rs-mobile-login {
+    display: block;
+  }
+
+  .rs-nav-actions {
+    display: none;
+  }
+
+  .rs-menu-toggle {
+    display: block;
+  }
+
+  .rs-hero-content {
+    margin-top: 115px;
+  }
+
+  .rs-hero-content h1 {
+    font-size: 43px;
+    letter-spacing: -1.7px;
+  }
+
+  .rs-hero-content p {
+    font-size: 14px;
+  }
+
+  .rs-search-box {
+    padding: 13px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .rs-search-field {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .rs-search-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .rs-search-button {
+    width: 100%;
+  }
+
+  .rs-hero-trust {
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .rs-hero-bottom {
+    left: 5%;
+    right: 5%;
+    font-size: 10px;
+  }
+
+  .rs-trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 25px 5%;
+    gap: 8px;
+  }
+
+  .rs-trust-strip strong {
+    font-size: 22px;
+  }
+
+  .rs-explorer {
+    padding: 55px 5%;
+  }
+
+  .rs-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rs-market-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-filter-panel {
+    position: static;
+  }
+
+  .rs-room-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-room-photo {
+    height: 230px;
+  }
+
+  .rs-landlord {
+    margin: 10px 5% 55px;
+    padding: 35px 25px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rs-landlord-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .rs-footer-brand,
+  .rs-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .rs-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .rs-room-info {
+    padding: 15px;
+  }
+}
+
+/* FOREST HOUSE THEME */
+
+.rs-hero-content h1,
+.rs-section-heading h2,
+.rs-landlord h2 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.rs-brand {
+  font-family: "Manrope", sans-serif;
+}
+
+.rs-start-btn,
+.rs-search-button {
+  background: #d7e5bd;
+  color: #193b2b;
+}
+
+.rs-start-btn:hover,
+.rs-search-button:hover {
+  background: #e6efcf;
+}
+
+.rs-trust-strip {
+  background: #f6f8f3;
+}
+
+.rs-explorer {
+  background: #f6f8f3;
+}
+
+.rs-room-card {
+  border-color: #e3eadd;
+}
+
+.rs-view-button {
+  background: #244b35;
+}
+
+.rs-view-button:hover {
+  background: #356448;
+}
+
+/* =================================
+   RENTSAATHI PREMIUM NAVBAR
+================================= */
+
+.rs-navbar {
+  padding: 13px 25px;
+  min-height: 78px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 18px;
+
+  background: rgba(15, 39, 27, 0.38);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rs-navbar:hover {
+  background: rgba(15, 39, 27, 0.52);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+/* BRAND */
+
+.rs-brand {
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  transition: transform 0.3s ease;
+}
+
+.rs-brand:hover {
+  transform: translateY(-2px);
+}
+
+.rs-brand-icon {
+  background: #d7e5bd;
+  color: #244b35;
+  border-radius: 13px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.rs-brand:hover .rs-brand-icon {
+  transform: rotate(-8deg) scale(1.06);
+  background: #e7f0d3;
+}
+
+/* NAV LINKS */
+
+.rs-nav-links {
+  gap: 12px;
+}
+
+.rs-nav-links a {
+  position: relative;
+  padding: 11px 15px;
+  border-radius: 9px;
+
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.rs-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 10px;
+  background: #d7e5bd;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.rs-nav-links a:hover {
+  color: #e2f1c8;
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateY(-2px);
+}
+
+.rs-nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* LOGIN BUTTON */
+
+.rs-login-btn {
+  padding: 12px 21px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.rs-login-btn:hover {
+  color: #193b2b;
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* GET STARTED BUTTON */
+
+.rs-start-btn {
+  padding: 13px 22px;
+  border: 1px solid #d7e5bd;
+  border-radius: 10px;
+
+  background: #d7e5bd;
+  color: #193b2b;
+
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+
+  transition: all 0.25s ease;
+}
+
+.rs-start-btn:hover {
+  background: #edf5df;
+  border-color: #edf5df;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(215, 229, 189, 0.22);
+}
+
+/* MOBILE MENU */
+
+.rs-menu-toggle {
+  padding: 9px;
+  border-radius: 9px;
+  color: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.rs-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+/* =================================
+   DARK FOREST PREMIUM NAVBAR
+================================= */
+
+.rs-navbar {
+  background: rgba(9, 29, 19, 0.88);
+  border: 1px solid rgba(190, 211, 176, 0.18);
+  border-radius: 14px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+}
+
+/* BRAND */
+
+.rs-brand {
+  color: #e8efdf;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.rs-brand-icon {
+  background: #a6bd8b;
+  color: #142e1d;
+}
+
+/* NAVIGATION LINKS */
+
+.rs-nav-links a {
+  color: #c6d1c0;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.rs-nav-links a:hover {
+  color: #d4e6b6;
+  background: rgba(166, 189, 139, 0.12);
+  transform: translateY(-2px);
+}
+
+.rs-nav-links a::after {
+  background: #a6bd8b;
+}
+
+/* LOGIN */
+
+.rs-login-btn {
+  color: #dce6d6;
+  background: transparent;
+  border: 1px solid rgba(190, 211, 176, 0.35);
+}
+
+.rs-login-btn:hover {
+  color: #e8efdf;
+  background: #294b34;
+  border-color: #78956e;
+}
+
+/* GET STARTED */
+
+.rs-start-btn {
+  color: #142e1d;
+  background: #a6bd8b;
+  border: 1px solid #a6bd8b;
+}
+
+.rs-start-btn:hover {
+  color: #102719;
+  background: #bed0a5;
+  box-shadow: 0 5px 16px rgba(166, 189, 139, 0.18);
+}
+
+/* MOBILE MENU */
+
+.rs-menu-toggle {
+  color: #7c12e0;
+}
+
+.rs-menu-toggle:hover {
+  background: rgba(166, 189, 139, 0.15);
+}
+
+@media (max-width: 700px) {
+  .rs-nav-links {
+    background: #102d1d;
+    border: 1px solid #35543c;
+  }
+
+  .rs-nav-links a {
+    color: blue;
+  }
+}
+
+/* RENTSAATHI BRAND VISIBILITY */
+
+.rs-brand {
+  color: #ffffff !important;
+  font-family: "Manrope", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.rs-brand:hover {
+  color: #e2edcf !important;
+}
+
+.rs-brand-icon {
+  background: #d5e4bd !important;
+  color: #183522 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
